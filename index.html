@@ -403,8 +403,10 @@ body.landmode .gl .btn{margin-top:10px!important}
 .nm{color:#ff9f0a}
 .nl{position:relative;z-index:5;height:104px;margin-top:6px;background:var(--card);border-radius:14px;border:1px solid rgba(240,195,90,.14);overflow:hidden}
 .nlb{position:absolute;left:6%;right:6%;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:linear-gradient(90deg,#ff453a,#f0c35a 50%,#ff453a)}
-.nlm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:4px;height:58px;background:#30d158;border-radius:2px}
-.nlm b{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);font-size:12px;color:#30d158;white-space:nowrap}
+.nlm{position:absolute;left:50%;top:0;margin-left:-3px;width:6px;height:84px;background:#fff;border-radius:0 0 3px 3px}
+.ergz{position:relative;z-index:5}
+@media(orientation:landscape) and (max-height:500px){.ergz.zw{display:grid;grid-template-columns:1fr 1.7fr;gap:12px;align-items:stretch;margin-top:10px}.ergz .wb,.ergz .felt{margin-top:0}.ergz .wb{padding:12px}.ergz .wb>div{overflow-wrap:anywhere}.ergz .felt{padding:10px 12px 12px}.ergz .ans.big{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 8px;padding:0}.ergz .ans.big small{width:100%}.ergz .ans.big div{font-size:44px!important}.ergz .ans.big p{margin:0}}
+.ans.big div{font-weight:900;letter-spacing:-.02em;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.35)}.ans.big p{font-size:17px;font-weight:700;color:#fff;margin-top:2px}.felt .nl{margin-top:8px;background:rgba(0,0,0,.32);border:0}.felt .nll,.felt .nlr{color:rgba(255,255,255,.75)}
 .nld{position:absolute;width:28px;height:28px;margin-left:-14px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;border:2px solid #fff;transition:left .9s cubic-bezier(.2,.8,.2,1);box-shadow:0 2px 6px rgba(0,0,0,.5)}
 .nld.w{width:34px;height:34px;margin-left:-17px;border-color:#ffd60a;box-shadow:0 0 0 4px rgba(255,214,10,.35)}
 .nld.f{opacity:.45}
@@ -454,7 +456,8 @@ body.landmode .gl .btn{margin-top:10px!important}
 .face .ix{position:absolute;top:10px;left:14px;font-style:normal;font-weight:800;font-size:24px;color:#ff3b30}
 .face .ix.b{top:auto;left:auto;bottom:10px;right:14px;transform:rotate(180deg)}
 @media(orientation:landscape) and (max-height:500px){.rv .go2{bottom:calc(6px + env(safe-area-inset-bottom,0px));min-height:46px}.rv .pkh{bottom:calc(8px + env(safe-area-inset-bottom,0px));font-size:13px}.acb{width:min(100%,640px)!important;padding:12px 16px;gap:8px}.acb p{font-size:13px}.acb .btn{min-height:42px}}
-.go2{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(320px,80vw);opacity:0}
+.rv:not([data-ready]) .go2:active{opacity:0;transform:none}
+.go2{position:fixed;left:0;right:0;margin:0 auto;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:min(320px,80vw);opacity:0;touch-action:manipulation}
 .gc{position:absolute;z-index:3;width:13px;height:19px;margin:-9.5px 0 0 -6.5px;border-radius:2.5px;border:1.5px solid #fff;background:repeating-linear-gradient(45deg,#ff3b30 0 3px,#c9302a 3px 6px);box-shadow:0 1px 3px rgba(0,0,0,.4)}
 .ctr{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);z-index:3;display:flex;align-items:center;gap:10px;color:#fff}
 .cards{display:flex;gap:5px}
@@ -702,7 +705,7 @@ function foldWin(w){
   S.res={type:'fold',w:w.n,amt,ins:insInfo()};finish();
 }
 function showdown(){
-  S.revQ=(S.revQ||[]).filter(k=>k===3); // kann keiner mehr setzen: Hinweise ueberspringen, gleich die Loesung
+  S.revQ=[]; // kann keiner mehr setzen: keine Karten mehr, gleich Zahlenstrahl mit Loesung und Gewinner
   const A=Q[S.q].a,dist=p=>Math.abs(p.g-A);
   const cont=S.pl.filter(inHand);
   const lv=[...new Set(S.pl.filter(p=>p.tot>0).map(p=>p.tot))].sort((a,b)=>a-b);
@@ -881,7 +884,7 @@ function vSetup(){
   <li>Das Handy geht reihum, jeder tippt verdeckt seine Schätzung ein.</li>
   <li>Setzrunde wie beim Poker: Blinds, dann mitgehen, erhöhen, checken, aussteigen oder all-in. Erhöht wird mit Chips.</li>
   <li>Hinweis 1 wird aufgedeckt, neue Setzrunde. Dann Hinweis 2, wieder setzen.</li>
-  <li>Die Lösung wird aufgedeckt, letzte Setzrunde. Kann vorher keiner mehr setzen, weil alle all-in sind, kommt sie sofort.</li>
+  <li>Die Lösung wird aufgedeckt, letzte Setzrunde. Sind alle all-in, geht es sofort zur Auswertung.</li>
   <li>Showdown: Wer noch drin ist und am nächsten dran liegt, gewinnt. Gleich nah heißt teilen, bei All-in gibt es Nebentöpfe.</li>
   <li>Wer keine Coins mehr hat, fliegt raus. Der Letzte am Tisch gewinnt.</li></ol></details>`}`;
 }
@@ -953,8 +956,8 @@ function vShow(){
     felt=`<div class="ans"><small>Alle anderen sind ausgestiegen</small><div>${esc(r.w)}</div><p>gewinnt ${fmt(r.amt)} Coins, ohne die Schätzung zu zeigen</p><p style="font-size:13px;opacity:.7">Lösung: ${fv(A)}${q.u?' '+esc(q.u):''}</p></div>`;
   }else{
     const rows=S.pl.filter(p=>p.g!==null&&p.tot>0).sort((a,b)=>(a.f-b.f)||(Math.abs(a.g-A)-Math.abs(b.g-A)));
-    felt=`<div class="ans"><small>Die Lösung</small><div>${fv(A)}</div><p>${q.u?esc(q.u):''}</p></div>`;
-    list=numLine(rows,A)+`<div class="ghd">SHOWDOWN</div><div class="group rl">${rows.map(p=>{const d=Math.round(Math.abs(p.g-A)*100)/100;return `<div class="cell ${p.won?'win':p.f?'fd':'lose'}">${av(p,idx(p))}<div class="tx">${esc(p.n)}<span>Schätzung ${fv(p.g)} · ${d===0?'genau richtig':'daneben um '+fv(d)+' ('+pct(p.g,A)+')'}${d>0&&A&&Math.abs(p.g-A)/A<.05?' · <b class="nm">knapp!</b>':''}</span></div><span class="amt"${p.won?` data-to="${p.won}"`:''}>${p.won?'+'+fmt(p.won):p.f?'raus':'−'+fmt(p.tot)}</span></div>`}).join('')}</div>
+    felt=`<div class="ans big"><small>Die Lösung</small><div style="font-size:${Math.min(64,Math.floor(520/fv(A).length))}px">${fv(A)}</div>${q.u?`<p>${esc(q.u)}</p>`:''}</div>${numLine(rows,A)}`;
+    list=`<div class="ghd">SHOWDOWN</div><div class="group rl">${rows.map(p=>{const d=Math.round(Math.abs(p.g-A)*100)/100;return `<div class="cell ${p.won?'win':p.f?'fd':'lose'}">${av(p,idx(p))}<div class="tx">${esc(p.n)}<span>Schätzung ${fv(p.g)} · ${d===0?'genau richtig':'daneben um '+fv(d)+' ('+pct(p.g,A)+')'}${d>0&&A&&Math.abs(p.g-A)/A<.05?' · <b class="nm">knapp!</b>':''}</span></div><span class="amt"${p.won?` data-to="${p.won}"`:''}>${p.won?'+'+fmt(p.won):p.f?'raus':'−'+fmt(p.tot)}</span></div>`}).join('')}</div>
     <div class="gft">${r.pots.map((x,i)=>(i===0?'Hauptpot':'Nebentopf')+' '+fmt(x.amt)+' an '+esc(x.key)).join(' · ')}</div>`;
   }
   const out=S.pl.filter(p=>p.out&&p.tot>0);
@@ -963,7 +966,7 @@ function vShow(){
   const hits=(r.hits||[]).map(x=>`<div class="hit ${x.kind}"><b>${x.kind==='top'?'Volltreffer!':'Fast perfekt!'}</b><span>${esc(x.n)} ${x.kind==='top'?'liegt genau richtig':'liegt weniger als 2 % daneben'}</span><em>+${fmt(x.amt)} Bonus</em></div>`).join('');
   const ins=r.ins?`<div class="insr${r.ins.caught?' c':''}"><span class="pa">${person(S.pl.findIndex(p=>p.n===r.ins.n))}</span><div><small>Der Insider war</small><b>${esc(r.ins.n)}</b><span>${r.ins.caught?'… und wurde entlarvt.':r.ins.won?'… und ist damit durchgekommen!':'… und hat trotzdem nicht gewonnen.'}</span></div></div>`:'';
   return `<div class="qcard" style="margin-top:14px"><small>Runde ${S.hand}</small><h2>${esc(q.q)}</h2></div>
-  ${wb}${hits}<section class="felt">${felt}</section>${ins}${list}
+  <div class="ergz${wb?' zw':''}">${wb}<section class="felt">${felt}</section></div>${hits}${ins}${list}
   <div class="ghd">COINS</div><div class="group rl">${S.pl.map((p,i)=>`<div class="cell${p.out?' fd':''}">${av(p,i)}<div class="tx">${esc(p.n)}${p.out?'<span>Pleite, raus</span>':''}</div><span class="amt">${fmt(p.c)}</span></div>`).join('')}</div>
   ${out.length?`<div class="gft">${out.map(p=>esc(p.n)).join(', ')} ${out.length>1?'sind':'ist'} pleite.</div>`:''}
   ${(r.reb||[]).map(x=>`<div class="rebx"><b>Notgroschen für ${esc(x.n)}</b><span>${fmt(x.g)} Coins – einmal pro Spiel. Comeback, los!</span></div>`).join('')}
@@ -973,7 +976,7 @@ function vShow(){
 function numLine(rows,A){
   const g=rows.filter(p=>p.g!==null);if(!g.length||!A)return '';
   const dv=g.map(p=>(p.g-A)/A),r=Math.min(1,Math.max(.05,...dv.map(Math.abs)));
-  return `<div class="ghd">WER WAR AM NÄCHSTEN?</div><div class="nl"><div class="nlb"></div><div class="nlm"><b>${fv(A)}</b></div>
+  return `<div class="nl"><div class="nlb"></div><div class="nlm"></div>
   ${(()=>{const it=g.map((p,k)=>({p,x:50+Math.max(-1,Math.min(1,dv[k]/r))*44})).sort((a,b)=>a.x-b.x);const rows=[[],[]];it.forEach(o=>{const r0=rows[0][rows[0].length-1],r1=rows[1][rows[1].length-1];o.row=!r0||o.x-r0.x>=9?0:!r1||o.x-r1.x>=9?1:(r0.x<=r1.x?0:1);const pr=rows[o.row][rows[o.row].length-1];if(pr&&o.x-pr.x<9)o.x=Math.min(96,pr.x+9);rows[o.row].push(o)});
     return it.map(o=>{const i=S.pl.indexOf(o.p);return `<div class="nld${o.p.won?' w':''}${o.p.f?' f':''}" data-x="${o.x}" style="left:50%;top:${o.row?62:14}px;background:${AV[i%AV.length]}">${esc(o.p.n.charAt(0).toUpperCase())}</div>`}).join('')})()}
   <span class="nll">zu niedrig</span><span class="nlr">zu hoch</span></div>`;
@@ -1210,7 +1213,7 @@ function runReveal(){
   Snd.play('whoosh');Snd.play('flip',850);
   big.animate([{transform:from},{transform:'none'}],{duration:850,easing:'cubic-bezier(.45,.05,.3,1)',fill:'both'});
   const f=flip.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(180deg)'}],{duration:650,delay:850,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});
-  f.onfinish=()=>{Snd.play('ding');btn.animate([{opacity:0,transform:'translate(-50%,12px)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:250,fill:'forwards'});ready()};
+  f.onfinish=()=>{Snd.play('ding');btn.style.opacity=1;btn.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:250});ready()};
   setTimeout(ready,1700);
 }
 function updRaise(){
@@ -1260,12 +1263,12 @@ function showPeek(k,src,note){
   const still=RM()||!big.animate;
   Snd.play('whoosh');
   if(!still){ov.animate([{opacity:0},{opacity:1}],{duration:260,fill:'both'});big.animate([{transform:from},{transform:'none'}],{duration:620,easing:'cubic-bezier(.45,.05,.3,1)',fill:'both'})}
-  let closing=false;
+  let closing=false;const born=performance.now(),bye=()=>{tapGuard();ov.remove()};
   ov.addEventListener('click',e=>{
-    if(closing||e.target.closest('.face'))return;closing=true;Snd.play('fold');
+    if(closing||e.target.closest('.face')||performance.now()-born<350)return;closing=true;setTimeout(()=>ov.dataset.closing=1);Snd.play('fold');
     if(still)return ov.remove();
     big.animate([{transform:'none'},{transform:from}],{duration:560,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});
-    ov.animate([{background:'rgba(0,0,0,.72)'},{background:'rgba(0,0,0,0)'}],{duration:560,fill:'forwards'}).onfinish=()=>ov.remove();
+    ov.animate([{background:'rgba(0,0,0,.72)'},{background:'rgba(0,0,0,0)'}],{duration:560,fill:'forwards'}).onfinish=bye;
   });
 }
 function celebrate(){
@@ -1283,10 +1286,13 @@ function celebrate(){
     if(el<2.6)requestAnimationFrame(f);else box.remove()};
   requestAnimationFrame(f);
 }
+// Wer die Karte mit vielen schnellen Tippern schliesst, soll nicht aus Versehen am Tisch darunter druecken
+let tapLock=0,tapLast=0;
+function tapGuard(){if(performance.now()-tapLast<450)tapLock=performance.now()+400}
 function closeReveal(){
   const rv=document.querySelector('.rv');if(!rv||!rv.dataset.ready||rv.dataset.closing)return;rv.dataset.closing=1;
   const k=S.revQ[0];
-  const done=()=>{S.revQ.shift();S.newHint=true;render();
+  const done=()=>{tapGuard();S.revQ.shift();S.newHint=true;render();
     const c=document.querySelector(`.cd.up[data-k="${k}"]`);if(c&&c.animate&&!RM())c.animate([{transform:'scale(1.35)',boxShadow:'0 0 0 4px #ffd60a'},{transform:'scale(1)',boxShadow:'0 3px 6px rgba(0,0,0,.35)'}],{duration:420,easing:'cubic-bezier(.3,1.4,.5,1)'})};
   Snd.play('fold');
   if(!rv.animate||RM())return done();
@@ -1360,6 +1366,8 @@ function saveGuess(){
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
 let peekT;
 function click(e){
+  if(document.querySelector('.rv[data-closing]')){tapLast=performance.now();return}
+  if(performance.now()<tapLock){tapLock=performance.now()+400;return}
   const b=e.target.closest('[data-a]');if(!b)return;
   if(b.classList.contains('menu')&&e.target!==b)return;
   const a=b.dataset.a;
@@ -1628,7 +1636,7 @@ function netApply(n,jump){
   if(S.phase==='lobby'&&!ON.host&&!first&&!S.ro.some(r=>r.id===ON.pid)&&old.ro&&old.ro.some(r=>r.id===ON.pid))return leaveNet('Du wurdest aus der Runde genommen.');
   S.stk=[];S.revQ=[];
   if(same){
-    for(let k=S.phase==='show'?Math.max(3,old.street+1):old.street+1;k<=S.street;k++)S.revQ.push(k);
+    if(S.phase!=='show')for(let k=old.street+1;k<=S.street;k++)S.revQ.push(k);
     const a=old.pl[me];if(a&&mp&&a.g!==null&&mp.g===null)mp.g=a.g;
     if(old.res&&S.res){S.res.t0=old.res.t0;S.res.cel=old.res.cel}
     S.endSnd=old.endSnd;S.intro=old.intro;S.newHint=S.revQ.length>0;
