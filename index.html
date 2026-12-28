@@ -702,6 +702,7 @@ function foldWin(w){
   S.res={type:'fold',w:w.n,amt,ins:insInfo()};finish();
 }
 function showdown(){
+  S.revQ=(S.revQ||[]).filter(k=>k===3); // kann keiner mehr setzen: Hinweise ueberspringen, gleich die Loesung
   const A=Q[S.q].a,dist=p=>Math.abs(p.g-A);
   const cont=S.pl.filter(inHand);
   const lv=[...new Set(S.pl.filter(p=>p.tot>0).map(p=>p.tot))].sort((a,b)=>a-b);
@@ -1627,7 +1628,7 @@ function netApply(n,jump){
   if(S.phase==='lobby'&&!ON.host&&!first&&!S.ro.some(r=>r.id===ON.pid)&&old.ro&&old.ro.some(r=>r.id===ON.pid))return leaveNet('Du wurdest aus der Runde genommen.');
   S.stk=[];S.revQ=[];
   if(same){
-    for(let k=old.street+1;k<=S.street;k++)S.revQ.push(k);
+    for(let k=S.phase==='show'?Math.max(3,old.street+1):old.street+1;k<=S.street;k++)S.revQ.push(k);
     const a=old.pl[me];if(a&&mp&&a.g!==null&&mp.g===null)mp.g=a.g;
     if(old.res&&S.res){S.res.t0=old.res.t0;S.res.cel=old.res.cel}
     S.endSnd=old.endSnd;S.intro=old.intro;S.newHint=S.revQ.length>0;
