@@ -100,7 +100,7 @@ nav button{background:none;color:var(--blue);font-weight:400;padding:8px 0;min-w
 .dl span{color:var(--ink2);font-variant-numeric:tabular-nums}
 .drules{color:var(--ink2);font-size:14px;padding:4px 4px 0;margin:0;padding-left:20px}
 </style>
-<main class="wrap" id="app"><p class="sub" style="margin-top:20px">Lädt …</p></main>
+<div id="svh" aria-hidden="true"></div><main class="wrap" id="app"><p class="sub" style="margin-top:20px">Lädt …</p></main>
 
 <style>
 .ghd{font-size:13px;color:var(--ink2);text-transform:none;margin:22px 16px 6px}
@@ -215,7 +215,7 @@ details ol{padding-left:20px;margin:8px 0 0;color:var(--ink2);font-size:15px}
 .pb.fo{background:linear-gradient(180deg,#e0544a,#9a1f17)}
 .pb.ca{background:linear-gradient(180deg,#3cc26a,#167a36)}
 .pb.ra{background:linear-gradient(180deg,#f8d47a,#c98a1c);color:#2a1606}
-body.betting .wrap{padding-bottom:calc(var(--barh,300px) + 14px)}
+body.betting .wrap{padding-bottom:calc(var(--barh,300px) + 2px)}
 .qb{margin-top:8px;padding:9px 14px 10px}
 .qb small{display:flex;flex-wrap:wrap;gap:0 10px;margin:0 0 3px;font-size:12px}
 .qb small .hi{color:#ffd60a;font-weight:700}
@@ -506,19 +506,19 @@ body.landmode .gl .btn{margin-top:10px!important}
 .stk4 .potv{grid-template-columns:auto auto;align-items:end;justify-content:center;gap:1px 5px}
 .stk4 .potv small{grid-column:1/-1}.stk4 .potv b{grid-column:-2}
 .tight .bet .ck~.ck{display:none}.tight .bet .ck{--s:15px}.tight .bet{font-size:10.5px;gap:0}.tight .bet>span:not(.pile){padding:0 4px;line-height:1.25;background:rgba(0,0,0,.68)}
-.hb p{white-space:nowrap}
+.hb p{white-space:nowrap}.tray2:not(.only) .tph{flex:1 1 0;min-width:0;line-height:1.15;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.tray2 .tph~.tt{flex:none}.port .hb{min-height:45px}
 .rk{--cs:min(46px,calc((100vw - 24px - 36px)/7))}.bar:not(.inl) .rk button .ck{--s:var(--cs)!important}.bar:not(.inl) .rk .aic{width:var(--cs);height:var(--cs);flex:none}
 @media(max-width:340px){.hb p{font-size:12px;padding:6px 9px}.bar:not(.inl) .rk .aic{font-size:9.5px}}
-@media(orientation:portrait) and (max-height:645px){
-nav div{min-height:38px;padding-top:0;padding-bottom:0}
-.port .qb{margin-top:6px;padding:6px 12px 7px}.port .qb h2{font-size:15.5px;line-height:1.18}
-.port .hb{padding-top:4px}.port .tw{margin-top:4px;padding-bottom:8px}.port .hc{min-height:32px;font-size:13px}.port .insb{top:40px;min-height:32px}
-.port .log{display:none}
-.bar:not(.inl) .bwho{min-height:34px}.bar:not(.inl) .bwho .pa{width:32px;height:32px}.bar:not(.inl) .bwho .wbtn button{min-height:34px}
-.bar:not(.inl) .tray2{min-height:40px;padding:2px 10px}.bar:not(.inl) .tt b{font-size:17px}
-.bar:not(.inl) .pb{min-height:44px;padding:3px 4px;font-size:15px}.rk{--cs:min(40px,calc((100vw - 24px - 36px)/7))}
-}
-body .port .qb.mini h2{font-size:13.5px;line-height:1.15}.port .qb.mini{padding:4px 12px 5px;margin-top:4px}
+/* body.kpt: niedriger Bildschirm, gesetzt in stH() */
+body.kpt nav div{min-height:38px;padding-top:0;padding-bottom:0}
+body.kpt .port .qb{margin-top:6px;padding:6px 12px 7px}body.kpt .port .qb h2{font-size:15.5px;line-height:1.18}
+body.kpt .port .hb{padding-top:4px;min-height:36px}body.kpt .port .hb p{margin:0;padding:6px 12px;min-height:32px}body.kpt .port .tw{margin-top:4px;padding-bottom:8px}body.kpt .port .hc{min-height:32px;font-size:13px}body.kpt .port .insb{top:40px;min-height:32px}
+body.kpt .port .log{display:none}
+body.kpt .bar:not(.inl) .bwho{min-height:34px}body.kpt .bar:not(.inl) .bwho .pa{width:32px;height:32px}body.kpt .bar:not(.inl) .bwho .wbtn button{min-height:34px}
+body.kpt .bar:not(.inl) .tray2{min-height:42px;padding:2px 10px}body.kpt .bar:not(.inl) .tt b{font-size:17px}
+body.kpt .bar:not(.inl) .pb{min-height:44px;padding:3px 4px;font-size:15px}body.kpt .rk{--cs:min(40px,calc((100vw - 24px - 36px)/7))}
+#svh{position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none}
+body .port .qb.mini h2{font-size:13.5px;line-height:1.15}body .port .qb.mini{padding:4px 12px 5px;margin-top:4px}
 @media(max-width:300px){.tph{display:none}.pb{font-size:14px!important}.pb small{font-size:11.5px}.cell{flex-wrap:wrap}.dl.setl button{flex-wrap:wrap}.bwho .wbtn button{font-size:11px!important;padding:4px 5px}#peek{min-width:62px!important}}
 </style>
 <script src="config.js?v=76e9d1f7"></script>
@@ -1359,7 +1359,17 @@ function fitCards(){ // Zahlen und Texte so weit verkleinern, bis sie auf die Ka
   document.querySelectorAll('.face').forEach(f=>{const p=f.querySelector('p:not(.num)');if(!p)return;p.style.fontSize='';let z=parseFloat(getComputedStyle(p).fontSize);
     while(z>13&&(f.scrollHeight>f.clientHeight+1||p.scrollWidth>p.clientWidth+1)){z-=1;p.style.fontSize=z+'px'}});
 }
+// Feste Hoehe: Hoehe mit eingeblendeter Safari-Leiste. Sie aendert sich nicht, wenn die Leiste beim Tippen ein- und ausklappt,
+// deshalb bleibt der Tisch immer gleich gross.
+const SVH=!!(window.CSS&&CSS.supports&&CSS.supports('height','100svh'));
+function stH(){const h=(SVH&&document.getElementById('svh').offsetHeight)||innerHeight;document.body.classList.toggle('kpt',!isLand()&&h<=645);return h}
+function barH(bar,H){ // Leistenhoehe ohne den wechselnden Rand fuer den Home-Balken; pro Bildschirmgroesse immer der groesste Wert
+  if(!bar)return 0;const c=getComputedStyle(bar),key=innerWidth+'/'+H,e=Math.max(0,parseFloat(c.paddingBottom)-10),b=bar.offsetHeight-e,m=barH.m;
+  if(!m||m.key!==key)barH.m={key,b,e:innerHeight<=H+1?e:0};else m.b=Math.max(m.b,b);
+  return barH.m.b+barH.m.e;
+}
 function fitTable(){
+  const H=stH();
   fitCards();
   if(S.phase!=='bet')return;
   const t=document.querySelector('.tbl'),tw=document.querySelector('.tw'),hb=document.querySelector('.hb');if(!t||!tw)return;
@@ -1368,15 +1378,15 @@ function fitTable(){
   const put=w=>{const k=Math.min(1,w/w0),W=Math.max(w,w0),z=t.style;
     z.width=W+'px';z.maxWidth='none';z.transform=k<1?`scale(${k.toFixed(4)})`:'';z.transformOrigin='0 0';
     z.marginLeft=k<1?Math.round((iw-w)/2)+'px':'';z.marginBottom=k<1?-Math.round(W*.857*(1-k))+'px':'';z.setProperty('--ts',(tg?.92:Math.min(1.1,W/310)).toFixed(3))};
-  if(LAND){const l=document.querySelector('.lft');if(!l)return;put(Math.round(Math.max(210,Math.min(480,l.clientWidth-10,(l.clientHeight-hb.offsetHeight-22)/.857))));return}
+  if(LAND){const l=document.querySelector('.lft');if(!l)return;put(Math.round(Math.max(210,Math.min(480,l.clientWidth-10,(l.clientHeight-Math.max(0,innerHeight-H)-hb.offsetHeight-22)/.857))));return}
   // Hochkant: so gross wie moeglich, bis Tisch und Textzeile genau ueber der Leiste enden
-  const bar=document.querySelector('.bar'),log=document.querySelector('.log'),qb=document.querySelector('.qb'),mx=Math.min(480,tw.clientWidth*.9);
-  const end=()=>{const l=log&&log.offsetHeight?log:t.lastElementChild;return Math.max(l.getBoundingClientRect().bottom,...[...t.querySelectorAll('.st>span')].map(e=>e.getBoundingClientRect().bottom))+scrollY};
-  const size=()=>{let w=mx;for(let n=0;n<3;n++){put(Math.round(w));const d=innerHeight-(bar?bar.offsetHeight:0)-5-end();if(d>=0&&(n||w>=mx))break;w=Math.max(220,Math.min(mx,w+d/.857));if(d>=0)break}put(Math.round(w));return w};
+  const bar=document.querySelector('.bar'),log=document.querySelector('.log'),qb=document.querySelector('.qb'),mx=Math.min(480,tw.clientWidth*.9),bh=barH(bar,H);
+  const end=()=>{const l=log&&log.offsetHeight?log:t.lastElementChild;return Math.max(l.getBoundingClientRect().bottom,...[...t.querySelectorAll('.st>span')].map(e=>e.getBoundingClientRect().bottom))-document.documentElement.getBoundingClientRect().top};
+  const size=()=>{let w=mx;for(let n=0;n<5;n++){put(Math.round(w));const d=H-bh-7-end();if(d>=0&&(n||w>=mx))break;w=Math.max(220,Math.min(mx,w+d/.857));if(d>=0)break}put(Math.round(w));return w};
   if(qb)qb.classList.remove('mini');if(size()<Math.min(270,mx)&&qb){qb.classList.add('mini');size()}
 }
 function render(){
-  LAND=isLand();scene();{const sb=document.getElementById('sndb');if(sb)sb.innerHTML=SPK[S.setup&&S.setup.sound===false?0:1]}document.body.classList.toggle('landmode',LAND);document.body.classList.toggle('landbet',LAND&&S.phase==='bet'&&(!ON||myI()>=0));
+  LAND=isLand();stH();scene();{const sb=document.getElementById('sndb');if(sb)sb.innerHTML=SPK[S.setup&&S.setup.sound===false?0:1]}document.body.classList.toggle('landmode',LAND);document.body.classList.toggle('landbet',LAND&&S.phase==='bet'&&(!ON||myI()>=0));
   const v=ON?netView():{setup:vSetup,pass:vPass,guess:vGuess,bet:vBet,show:vShow,end:vEnd}[S.phase]||vSetup;
   app.innerHTML=v()+vReveal()+(S.flash&&!(S.revQ&&S.revQ.length)?`<div class="flash ${S.flash.ok?'ok':'bad'}" data-a="flash"><div class="fb"><b>${esc(S.flash.t)}</b><p>${esc(S.flash.s)}</p><button type="button" class="btn fill" data-a="flash">Weiter</button></div></div>`:'');
   if(S.revQ&&S.revQ.length)requestAnimationFrame(runReveal);
