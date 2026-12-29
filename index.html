@@ -622,7 +622,8 @@ function commit(p,a){a=Math.max(0,Math.min(a,p.c));p.c-=a;p.bet+=a;p.tot+=a;if(p
 function startGame(){
   S.endSnd=0;
   const st=S.setup;
-  S.pl=st.names.map((n,i)=>({n:(n.trim()||'Spieler '+(i+1)).slice(0,16),c:st.coins,out:false,bet:0,tot:0,f:false,ai:false,acted:false,g:null,won:0,jk:0,reb:0,st:{wins:0,dev:0,devN:0,allin:0,caught:0,hits:0,streak:0,best:0,bluff:0}}));
+  const nms=[];st.names.forEach((x,i)=>{const n=(x.trim()||'Spieler '+(i+1)).slice(0,16);let m=n,k=2;while(nms.includes(m)){const t=' '+k++;m=n.slice(0,16-t.length)+t}nms.push(m)});
+  S.pl=nms.map(n=>({n,c:st.coins,out:false,bet:0,tot:0,f:false,ai:false,acted:false,g:null,won:0,jk:0,reb:0,st:{wins:0,dev:0,devN:0,allin:0,caught:0,hits:0,streak:0,best:0,bluff:0}}));
   S.bank=0;
   S.dealer=Math.floor(Math.random()*S.pl.length);S.hand=0;S.qOrder=[];S.qi=0;
   newHand();
@@ -708,6 +709,7 @@ function showdown(){
   S.revQ=[]; // kann keiner mehr setzen: keine Karten mehr, gleich Zahlenstrahl mit Loesung und Gewinner
   const A=Q[S.q].a,dist=p=>Math.abs(p.g-A);
   const cont=S.pl.filter(inHand);
+  {const [t1,t2]=[...S.pl].sort((a,b)=>b.tot-a.tot),x=t2?t1.tot-t2.tot:0;if(x>0&&inHand(t1)){t1.c+=x;t1.tot-=x}} // Einsatz, den keiner mitgehen konnte, ist kein Gewinn
   const lv=[...new Set(S.pl.filter(p=>p.tot>0).map(p=>p.tot))].sort((a,b)=>a-b);
   let prev=0;const pots=[];
   for(const L of lv){
@@ -718,11 +720,11 @@ function showdown(){
     const w=el.filter(p=>dist(p)===best);
     const share=Math.floor(amt/w.length);let rem=amt-share*w.length;
     w.forEach(p=>{const x=share+(rem>0?1:0);if(rem>0)rem--;p.c+=x;p.won+=x});
-    const key=w.map(p=>p.n).join(' & ');
+    const key=w.map(p=>p.n).join(' & '),ix=w.map(p=>S.pl.indexOf(p));
     const last=pots[pots.length-1];
-    if(last&&last.key===key)last.amt+=amt;else pots.push({key,amt});
+    if(last&&last.ix.join()===ix.join())last.amt+=amt;else pots.push({key,ix,amt});
   }
-  if(S.dead&&pots.length){const w0=S.pl.filter(p=>pots[0].key.split(' & ').includes(p.n)&&inHand(p));const sh=Math.floor(S.dead/w0.length);let rm=S.dead-sh*w0.length;w0.forEach(p=>{const x=sh+(rm>0?1:0);if(rm>0)rm--;p.c+=x;p.won+=x});pots[0].amt+=S.dead}
+  if(S.dead&&pots.length){const w0=pots[0].ix.map(i=>S.pl[i]);const sh=Math.floor(S.dead/w0.length);let rm=S.dead-sh*w0.length;w0.forEach(p=>{const x=sh+(rm>0?1:0);if(rm>0)rm--;p.c+=x;p.won+=x});pots[0].amt+=S.dead}
   const hits=[];
   if(S.setup.bonus!==false)cont.forEach((p,i)=>{if(S.pl.indexOf(p)===S.ins)return;const d=dist(p);const kind=d===0?'top':d<=A*.02?'near':'';if(!kind)return;const amt=(kind==='top'?10:3)*S.bb*(S.ev==='jackpot'?2:1);p.c+=amt;p.bonus=amt;p.st.hits++;S.bank=(S.bank||0)-amt;hits.push({n:p.n,kind,amt})});
   S.res={type:'show',pots,hits,ins:insInfo()};finish();
@@ -961,10 +963,10 @@ function vShow(){
     <div class="gft">${r.pots.map((x,i)=>(i===0?'Hauptpot':'Nebentopf')+' '+fmt(x.amt)+' an '+esc(x.key)).join(' · ')}</div>`;
   }
   const out=S.pl.filter(p=>p.out&&p.tot>0);
-  const ws=S.pl.filter(p=>p.won>0).sort((a,b)=>b.won-a.won);
-  const wb=ws.length?`<div class="wb">${ws.slice(0,3).map(p=>`<span class="pa">${person(S.pl.indexOf(p))}<i class="crown"></i></span>`).join('')}<div><small>${ws.length>1?'Gewinner dieser Runde':'Gewinner dieser Runde'}</small><b>${ws.map(p=>esc(p.n)).join(' & ')}</b><em>+${fmt(ws.reduce((s,p)=>s+p.won,0))} Coins</em></div></div>`:'';
+  const w1=S.pl.filter(p=>p.won>0).sort((a,b)=>b.won-a.won),w2=w1.filter(p=>p.won>p.tot),ws=w2.length?w2:w1;
+  const wb=ws.length?`<div class="wb">${ws.slice(0,3).map(p=>`<span class="pa">${person(S.pl.indexOf(p))}<i class="crown"></i></span>`).join('')}<div><small>Gewinner dieser Runde</small><b>${ws.map(p=>esc(p.n)).join(' & ')}</b><em>+${fmt(ws.reduce((s,p)=>s+p.won,0))} Coins</em></div></div>`:'';
   const hits=(r.hits||[]).map(x=>`<div class="hit ${x.kind}"><b>${x.kind==='top'?'Volltreffer!':'Fast perfekt!'}</b><span>${esc(x.n)} ${x.kind==='top'?'liegt genau richtig':'liegt weniger als 2 % daneben'}</span><em>+${fmt(x.amt)} Bonus</em></div>`).join('');
-  const ins=r.ins?`<div class="insr${r.ins.caught?' c':''}"><span class="pa">${person(S.pl.findIndex(p=>p.n===r.ins.n))}</span><div><small>Der Insider war</small><b>${esc(r.ins.n)}</b><span>${r.ins.caught?'… und wurde entlarvt.':r.ins.won?'… und ist damit durchgekommen!':'… und hat trotzdem nicht gewonnen.'}</span></div></div>`:'';
+  const ins=r.ins?`<div class="insr${r.ins.caught?' c':''}"><span class="pa">${person(S.ins)}</span><div><small>Der Insider war</small><b>${esc(r.ins.n)}</b><span>${r.ins.caught?'… und wurde entlarvt.':r.ins.won?'… und ist damit durchgekommen!':'… und hat trotzdem nicht gewonnen.'}</span></div></div>`:'';
   return `<div class="qcard" style="margin-top:14px"><small>Runde ${S.hand}</small><h2>${esc(q.q)}</h2></div>
   <div class="ergz${wb?' zw':''}">${wb}<section class="felt">${felt}</section></div>${hits}${ins}${list}
   <div class="ghd">COINS</div><div class="group rl">${S.pl.map((p,i)=>`<div class="cell${p.out?' fd':''}">${av(p,i)}<div class="tx">${esc(p.n)}${p.out?'<span>Pleite, raus</span>':''}</div><span class="amt">${fmt(p.c)}</span></div>`).join('')}</div>
@@ -1272,7 +1274,7 @@ function showPeek(k,src,note){
   });
 }
 function celebrate(){
-  const hasHit=(S.res.hits||[]).length>0;Snd.victory('runde');
+  if(!S.res)return;Snd.victory('runde');
   if(RM())return;
   fireworks(4000);
   document.querySelectorAll('.wb').forEach(el=>el.animate&&el.animate([{transform:'scale(.7)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.6},{transform:'scale(1)'}],{duration:700,easing:'ease-out'}));
@@ -1287,8 +1289,8 @@ function celebrate(){
   requestAnimationFrame(f);
 }
 // Wer die Karte mit vielen schnellen Tippern schliesst, soll nicht aus Versehen am Tisch darunter druecken
-let tapLock=0,tapLast=0;
-function tapGuard(){if(performance.now()-tapLast<450)tapLock=performance.now()+400}
+let tapLock=0,tapLast=0,tapEnd=0; // Sperre endet nach einer Tipp-Pause, spaetestens nach 1 s
+function tapGuard(){if(performance.now()-tapLast<450){tapLock=performance.now()+400;tapEnd=performance.now()+1000}}
 function closeReveal(){
   const rv=document.querySelector('.rv');if(!rv||!rv.dataset.ready||rv.dataset.closing)return;rv.dataset.closing=1;
   const k=S.revQ[0];
@@ -1367,7 +1369,7 @@ const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
 let peekT;
 function click(e){
   if(document.querySelector('.rv[data-closing]')){tapLast=performance.now();return}
-  if(performance.now()<tapLock){tapLock=performance.now()+400;return}
+  if(performance.now()<tapLock){tapLock=Math.min(tapEnd,performance.now()+400);return}
   const b=e.target.closest('[data-a]');if(!b)return;
   if(b.classList.contains('menu')&&e.target!==b)return;
   const a=b.dataset.a;
@@ -1445,7 +1447,7 @@ function enc(){
     if(S.phase==='lobby'){o.ro=g.ro.filter(r=>!r.left).map(r=>[r.id,r.n]);return o}
     Object.assign(o,{h:S.hand,d:S.dealer,q:S.q,s:S.street,c:S.cur,cb:S.curBet,mr:S.minR,b:[S.sb,S.bb,S.sbI,S.bbI],l:S.log[S.log.length-1]||'',ev:S.ev||0,fi:S.final?1:0,bu:S.blindUp?1:0,i:S.ins,ir:S.insR||0,ac:S.acc,ca:S.caught?1:0,de:S.dead||0,fl:g.fl||0,la:g.la||0,
       P:S.pl.map(p=>[p.id,p.n,p.c,p.bet,p.tot,(p.out?1:0)|(p.f?2:0)|(p.ai?4:0)|(p.jk?8:0)|(p.reb?16:0)|(p.left?32:0),p.g,p.won,p.bonus||0,[p.st.wins,+p.st.dev.toFixed(4),p.st.devN,p.st.allin,p.st.caught,p.st.hits,p.st.streak,p.st.best,p.st.bluff]])});
-    if(r)o.r={t:r.type,w:r.w?ix(r.w):-1,a:r.amt||0,i:r.ins?[ix(r.ins.n),r.ins.caught?1:0,r.ins.won?1:0]:0,p:(r.pots||[]).map(x=>[x.key.split(' & ').map(ix),x.amt]),h:(r.hits||[]).map(x=>[ix(x.n),x.kind==='top'?1:0,x.amt]),b:(r.reb||[]).map(x=>[ix(x.n),x.g])};
+    if(r)o.r={t:r.type,w:r.w?ix(r.w):-1,a:r.amt||0,i:r.ins?[ix(r.ins.n),r.ins.caught?1:0,r.ins.won?1:0]:0,p:(r.pots||[]).map(x=>[x.ix,x.amt]),h:(r.hits||[]).map(x=>[ix(x.n),x.kind==='top'?1:0,x.amt]),b:(r.reb||[]).map(x=>[ix(x.n),x.g])};
     return o});
 }
 function dec(o){
