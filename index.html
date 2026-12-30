@@ -401,7 +401,7 @@ body.landmode .gl .btn{margin-top:10px!important}
 .st .crown{top:-13px;width:22px;height:14px;box-shadow:none}
 .st .stk{top:28px;right:4px;font-size:10px;padding:1px 4px;border-radius:6px;background:#ff9f0a;color:#2a1606}
 .nm{color:#ff9f0a}
-.nl{position:relative;z-index:5;height:104px;margin-top:6px;background:var(--card);border-radius:14px;border:1px solid rgba(240,195,90,.14);overflow:hidden}
+.nl{position:relative;z-index:5;height:110px;margin-top:6px;background:var(--card);border-radius:14px;border:1px solid rgba(240,195,90,.14);overflow:hidden}
 .nlb{position:absolute;left:6%;right:6%;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:linear-gradient(90deg,#ff453a,#f0c35a 50%,#ff453a)}
 .nlm{position:absolute;left:50%;top:0;margin-left:-3px;width:6px;height:84px;background:#fff;border-radius:0 0 3px 3px}
 .ergz{position:relative;z-index:5}
@@ -530,6 +530,9 @@ body .port .qb.mini h2{font-size:13.5px;line-height:1.15}body .port .qb.mini{pad
 <script>
 {
 // 3000 Fragen: Frage | Einheit | Hinweis 1 | Hinweis 2 | Antwort | Themengruppe
+// Einheiten ausgeschrieben, damit nirgends nur ein "l" oder "m" steht
+const EINH={m:'Meter',cm:'Zentimeter',mm:'Millimeter',km:'Kilometer',kg:'Kilogramm',g:'Gramm',mg:'Milligramm',t:'Tonnen',l:'Liter',ml:'Milliliter',kcal:'Kalorien','%':'Prozent','km/h':'Kilometer pro Stunde','km/s':'Kilometer pro Sekunde','m/s':'Meter pro Sekunde','km²':'Quadratkilometer','m²':'Quadratmeter','cm²':'Quadratzentimeter',ha:'Hektar','°C':'Grad Celsius','°F':'Grad Fahrenheit',kWh:'Kilowattstunden',mA:'Milliampere',bpm:'Schläge pro Minute','Mio.':'Millionen','Mrd.':'Milliarden'};
+const ausg=u=>EINH[u]||u.replace(/^(Mio\.|Mrd\.) (.+)$/,(z,a,b)=>EINH[a]+' '+(EINH[b]||b));
 const Q=`Wie hoch ist der Rheinfall bei Schaffhausen ungefähr?|m|Mehr, als ein Einfamilienhaus hoch ist, aber weniger, als das Brandenburger Tor hoch ist.|Nicht einmal halb so viel, wie der schiefe Turm von Pisa hoch ist.|23|4
 Wie alt wurde Che Guevara?|Jahre|Nicht einmal halb so viele Jahre, wie die Queen alt wurde.|Mehr Jahre, als ein Esel alt wird, aber weniger, als ein Schimpanse alt wird.|39|20
 Wie viele Tafeln Schokolade wiegen ungefähr so viel wie ein VW Golf?|Tafeln Schokolade|Mehr, als eine Woche Minuten hat, aber weniger, als ins Kölner Stadion Zuschauer passen.|Gut halb so viele, wie auf die Südtribüne in Dortmund Fans passen.|14000|6
@@ -3529,7 +3532,7 @@ Wie schnell war Kylian Mbappé bei seinem schnellsten Sprint ungefähr?|km/h|Sch
 Wie viele Karat hat reines Gold?|Karat|Mehr, als eine Fußballmannschaft Spieler hat, aber weniger, als ein Bundesligist Saisonspiele hat.|Nicht einmal halb so viele, wie eine Stunde Minuten hat.|24|10
 Wie viele Sekunden sollte man sich die Hände waschen?|Sekunden|Länger, als ein Weltklasseläufer für 100 Meter braucht.|So lange, wie es dauert, zweimal ein Geburtstagslied zu singen.|20|11
 Wie viele Zentimeter dick ist eine Matratze ungefähr?|cm|Mehr, als ein Bleistift lang ist, aber weniger, als ein Schritt lang ist.|Etwas mehr als zwei Kreditkarten hintereinander.|20|7
-Was ist die höchste Punktzahl mit drei Darts?|Punkte|Mehr, als ein Schachbrett Felder hat, aber weniger, als ein Jahr Tage hat.|Etwas weniger, als ein Erwachsener Knochen hat.|180|3`.split('\n').map(z=>{const p=z.split('|');return {q:p[0],u:p[1],h1:p[2],h2:p[3],a:+p[4],g:+p[5]}}),QV='1fdff5';
+Was ist die höchste Punktzahl mit drei Darts?|Punkte|Mehr, als ein Schachbrett Felder hat, aber weniger, als ein Jahr Tage hat.|Etwas weniger, als ein Erwachsener Knochen hat.|180|3`.split('\n').map(z=>{const p=z.split('|');return {q:p[0],u:ausg(p[1]),h1:p[2],h2:p[3],a:+p[4],g:+p[5]}}),QV='1fdff5';
 const app=document.getElementById('app');
 const fmt=n=>Number(n).toLocaleString('de-DE');
 const isY=()=>/^In welchem Jahr/.test(Q[S.q].q);
@@ -3928,7 +3931,7 @@ function numLine(rows,A){
   const dv=g.map(p=>(p.g-A)/A),r=Math.min(1,Math.max(.05,...dv.map(Math.abs)));
   return `<div class="nl"><div class="nlb"></div><div class="nlm"></div>
   ${(()=>{const it=g.map((p,k)=>({p,x:50+Math.max(-1,Math.min(1,dv[k]/r))*44})).sort((a,b)=>a.x-b.x);const px=LAND?innerWidth*.6-60:Math.min(innerWidth,560)-56,G=3500/px,R0=1900/px,rw=[[],[]];it.forEach(o=>{const e=rw.map(q=>q.length?q[q.length-1].x:-99);o.row=o.x-e[0]>=G?0:o.x-e[1]>=G?1:rw[0].length<=rw[1].length?0:1;const q=rw[o.row];o.x=Math.max(o.x,e[o.row]+G);q.push(o)});rw.forEach(q=>{let m=100-R0;for(let k=q.length-1;k>=0;k--){q[k].x=Math.min(q[k].x,m);m=q[k].x-G}m=R0;q.forEach(o=>{o.x=Math.max(o.x,m);m=o.x+G})});
-    return it.map(o=>{const i=S.pl.indexOf(o.p);return `<div class="nld${o.p.won?' w':''}${o.p.f?' f':''}" data-x="${o.x}" style="left:50%;top:${o.row?62:14}px;background:${AV[i%AV.length]}">${esc(ini(o.p.n))}</div>`}).join('')})()}
+    return it.map(o=>{const i=S.pl.indexOf(o.p);return `<div class="nld${o.p.won?' w':''}${o.p.f?' f':''}" data-x="${o.x}" style="left:50%;top:${o.row?58:8}px;background:${AV[i%AV.length]}">${esc(ini(o.p.n))}</div>`}).join('')})()}
   <span class="nll">zu niedrig</span><span class="nlr">zu hoch</span></div>`;
 }
 function stamp(t){
