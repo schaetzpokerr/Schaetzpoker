@@ -3674,6 +3674,7 @@ function click(e){
   else if(a==='setup'||a==='quit'){const names=S.pl.length?S.pl.map(p=>p.n):S.setup.names;const st=S.setup;S=fresh();S.setup={...st,names}}
   if(['fold','call','raise','allin'].includes(a)){S.stk=[];S.rt=0}
   render();
+  if(a==='add'||a==='rm')return; // Spielerliste: nicht wegspringen
   if(LAND||['iam','next','start'].includes(a)||S.phase!=='bet')window.scrollTo({top:0});
 }
 document.addEventListener('click',click);
@@ -3911,8 +3912,11 @@ function netApply(n,jump){
   if(la&&same&&document.querySelector('.tbl')){S=old;sn=betSnap();S=n;const mine=i===me;
     if(!mine){const el=document.querySelector(`.st[data-s="${i}"] .pa`),r=el&&el.getBoundingClientRect();sn.src=sn.call=r}
     S.stkUsed=mine&&old.stk&&old.stk.length>0}
+  // Lobby: Einstellungen bleiben unter dem Finger, auch wenn oben jemand dazukommt
+  const lob=old.phase==='lobby'&&S.phase==='lobby',ank=()=>{const e=document.querySelector('.stepper')||document.querySelector('.gprog');return e?e.getBoundingClientRect().top:null},y0=lob?ank():null;
   render();
-  if(!same||old.phase!==S.phase)window.scrollTo({top:0});
+  if(lob){const y1=ank();if(y0!==null&&y1!==null&&scrollY>0&&y0<innerHeight&&Math.abs(y1-y0)>1)window.scrollBy(0,y1-y0)}
+  else if(!same||old.phase!==S.phase)window.scrollTo({top:0});
   if(la&&same){
     if(la.a==='fold')Snd.play('fold');else if(la.a==='check')Snd.play('knock');else if(la.a==='acc')Snd.play(S.fl&&S.fl.ok?'good':'bad');
     if(sn&&['call','raise','allin'].includes(la.a)&&old.pl[i]){animateBet(sn,i,old.pl[i].tot,old.street,old.phase,la.a);ON.busy=performance.now()+(RM()?300:1150)}
