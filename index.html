@@ -96,11 +96,9 @@ dialog[open]{animation:hoch .3s cubic-bezier(.2,.8,.2,1)}dialog::backdrop{backgr
 </style>
 <dialog id="info" aria-labelledby="ititel"></dialog>
 <style>
-#ped{--card2:rgba(255,255,255,.09);--ink:#fff;--ink2:rgba(255,236,214,.7);--sep:rgba(255,255,255,.14);color:#fff;color-scheme:dark;font-size:17px;line-height:1.35}
-#ped button{min-height:44px;border-radius:12px;padding:10px 16px;font-weight:700;background:var(--card2)}#ped button:active{transform:scale(.97)}
-#ped .tint{background:rgba(240,195,90,.14);color:#f0c35a}#ped .fill{background:var(--gelb);color:#1c1420}#ped .btn{width:100%}
-.dsec{font-size:14px;color:var(--ink2);margin:16px 4px 6px}
-.seg{display:grid;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.35)}#ped .seg button{background:none;color:var(--ink2);border-radius:10px;white-space:nowrap}#ped .seg .on{background:var(--gelb);color:#1c1420}
+#ped{--card2:#fff;--sep:#e7dfeb;font-size:17px;line-height:1.35}
+#ped button{min-height:44px;padding:10px 16px;font-weight:700}#ped button:active{transform:scale(.97)}#ped .btn{width:100%}
+.seg{display:grid;gap:4px}#ped .seg button{background:none;white-space:nowrap}
 /* Profil */
 .stern{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:4px;display:inline-block!important;flex:none}
 .stiftb{flex:none;width:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:50%}
@@ -141,7 +139,29 @@ dialog[open]{animation:hoch .3s cubic-bezier(.2,.8,.2,1)}dialog::backdrop{backgr
 .pebar .btn:disabled{opacity:1;background:rgba(255,255,255,.08);color:#ffd9a0;box-shadow:none;border-color:transparent}
 .bl{display:none}.eigen{margin:4px 0 12px;text-align:center;color:var(--ink2);font-size:15px}
 
-#ped .stiftb{width:48px;padding:0}#ped .petab button{padding:6px 2px;min-height:38px}#ped .pk1{padding:8px 4px;border-radius:14px}#ped .pk1.on{background:rgba(240,195,90,.16)}#ped .vier .pk1{padding:6px 2px}#ped .pcol button{padding:0;border-radius:50%;background:var(--c)}#ped .pehd button{padding:6px 14px;min-height:40px}#ped .pebar .btn:disabled{background:rgba(255,255,255,.08);color:#ffd9a0}
+#ped .stiftb{padding:0}#ped .petab button{padding:6px 2px;min-height:38px}#ped .pk1{padding:8px 4px}#ped .vier .pk1{padding:6px 2px}#ped .pcol button{padding:0;border-radius:50%}
+/* ---- Profil im neuen Look, fuer Startseite und Spiel ---- */
+#ped{--K:#1c1018;--T:Titan,ui-rounded,system-ui,sans-serif;--ink:#fff;--ink2:#fff;color:#fff;color-scheme:light;background:#5b2bd9;overflow:hidden}
+#ped::before{content:"";position:absolute;left:50%;top:150px;width:240vmax;height:240vmax;margin:-120vmax;border-radius:50%;background:repeating-conic-gradient(#6a3be8 0 11.250deg,#5b2bd9 0 22.500deg);z-index:-1}
+#ped .pehd b{font:400 20px/1.1 var(--T)}#ped .pehd span{font-size:18px;font-weight:800}
+#ped .pehd button{background:#ffd21f!important;color:#1c1018!important;border:3px solid var(--K);border-radius:15px;font:400 17px/1 var(--T);min-height:42px;padding:4px 14px}
+#ped .pefig{border:4px solid #fff;box-shadow:0 0 0 4px var(--K)}
+#ped .pen input{background:#fff;color:#1c1018;border:3px solid var(--K);border-radius:16px;font-weight:800;min-height:48px}#ped .pen .stiftb{background:#ffd21f!important;color:#1c1018!important;border:3px solid var(--K);border-radius:16px;width:52px;min-height:48px}
+#ped .pestat{font-size:14px;font-weight:600}
+#ped .seg{background:#fff;border:3px solid var(--K);border-radius:16px;padding:3px}#ped .seg button{color:#1c1018;font:400 15px/1 var(--T);border-radius:11px}#ped .seg .on{background:#ffd21f;color:#1c1018;box-shadow:0 0 0 2.500px var(--K)}
+#ped .dsec{font:400 18px/1.1 var(--T);color:#fff;margin:18px 4px 8px}#ped .pescr .dsec:first-child{margin-top:0}
+#ped .pk1{background:#fff;color:#1c1018;border:3px solid var(--K);border-radius:18px}#ped .pk1.on{background:#ffd21f;border-color:var(--K)}#ped .pk1 .pf{box-shadow:0 0 0 2.500px var(--K);margin:2px 0 4px}#ped .pk1 b{font-weight:800}#ped .pk1 small{color:#5c5063;font-weight:600}#ped .pk1.on small{color:#1c1018}#ped .pk1 .pr{color:#5b2bd9;font-weight:800}#ped .pk1.on .pr{color:#1c1018}#ped .pr .stern path{stroke:#1c1018;stroke-width:2}
+#ped .pcol button{border:3px solid var(--K)}#ped .pcol .on{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--K)}
+#ped .pebar{background:var(--K);border-top:0}#ped .pebar p{color:#fff;font-weight:500}
+#ped .pebar .btn{border:3px solid #fff;box-shadow:none;margin:0;font:400 17px/1.1 var(--T);border-radius:16px}#ped .pebar .tint{background:#fff!important;color:#1c1018!important}#ped .pebar .fill{background:#ffd21f!important;color:#1c1018!important;border-color:#ffd21f}#ped .pebar .btn:disabled{background:#4a3f50!important;color:#ffe7a0!important;border-color:#4a3f50}
+#ped .eigen{color:#fff;font-weight:600;font-size:16px}
+@media(max-width:374px){#ped .petab button{font-size:13px}#ped .pk1{padding:8px 0}#ped .vier .pk1{padding:6px 0}#ped .vier .pf{width:46px;height:46px}}
+@media(orientation:landscape) and (max-height:500px){#ped .petop{border-right:0}#ped .petab button{font-size:13px}#ped .pen input,#ped .pen .stiftb{min-height:42px}}
+@media(orientation:landscape) and (max-height:300px){#ped .pen input,#ped .pen .stiftb{min-height:38px}#ped .pehd button{min-height:36px}}
+@media(max-width:374px){#ped .pehd b{font-size:16.500px}#ped .pehd button{font-size:15px;padding:4px 10px}}
+@media(orientation:landscape) and (max-width:740px) and (max-height:500px){#ped .petab button{font-size:12px}#ped .pk1 b{font-size:12px;letter-spacing:-.2px}#ped .vier .pk1 b{font-size:10.500px}}
+
+.um *{fill:#1c1018!important;stroke:#1c1018!important;stroke-width:4.500px!important}.um [fill=none]{fill:none!important}
 </style>
 <div id="ped" class="ped" role="dialog" aria-label="Dein Profil"><div class="pehd"><span id="pepts"></span><b>Dein Profil</b><button type="button" class="tint" data-a="pdone">Fertig</button></div>
 <div class="pemain"><div class="petop"><div class="pefig" id="pefig"></div><div class="pen"><button type="button" class="tint stiftb" data-a="pwuerfel" aria-label="Zufällige Figur"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="8.300" cy="8.300" r="1.500"/><circle cx="15.700" cy="8.300" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="8.300" cy="15.700" r="1.500"/><circle cx="15.700" cy="15.700" r="1.500"/></g></svg></button><input id="pename" maxlength="14" placeholder="Dein Name" autocomplete="off" aria-label="Dein Name" enterkeyhint="done"></div><div class="pestat" id="pestat"></div><div class="seg petab" id="petab" role="group" aria-label="Bereich"></div></div><div class="pescr" id="pescr"><div id="pegrid"></div></div></div><div class="pebar" id="pebar"></div></div>
@@ -255,18 +275,22 @@ const EXT=[['Nichts',0],['Brille',0],['Schnurrbart',0],['Fliege',0],['Clownsnase
 const LMAX=[FIG.length,SK.length,FRIS.length,HC.length,10,MIM.length,HUT.length,EXT.length,BG.length];
 const lookOk=l=>typeof l==='string'&&/^[0-9a-z]{9}$/.test(l)?[...l].map((c,k)=>{const v=parseInt(c,36);return v<LMAX[k]?v:0}):null;
 const lookS=a=>a.map(v=>v.toString(36)).join('');
-const lookDef=i=>[0,i%5,[0,1,2,4,3][i%5],(i*5+1)%6,i%10,0,i%5===3?1:0,0,0];
-function gesicht(k,e,m){
-  const P=(x,r=1.7)=>`<circle cx="${x}" cy="28" r="${r}" fill="${e}"/>`,L=(d,c=e,w=1.6)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
-    H=x=>`<path d="M${x} 31.2l-3-3.1c-1-1.3.1-3 1.5-2.8.8.1 1.3.7 1.5 1.3.2-.6.7-1.2 1.5-1.3 1.4-.2 2.5 1.5 1.5 2.8z" fill="#ff3b52"/>`,E=P(27.5)+P(36.5),S0=L('M28 33.5q4 3 8 0',m);
-  return [E+S0,
-    E+`<path d="M26.8 32.6h10.4c-.3 3.4-2.4 5-5.2 5s-4.900-1.600-5.200-5z" fill="#5a1418"/><path d="M27.300 32.600h9.400l-.4 1.500h-8.600z" fill="#fff"/>`,
-    P(27.5)+L('M34.500 28.300q2-1.600 4 0')+L('M28 33.500q4.500 3.400 8-.6',m),
-    `<path d="M25.600 27.600h3.800M34.600 27.600h3.800" stroke="${e}" stroke-width="1.700" stroke-linecap="round"/>`+P(27.5,1.300)+P(36.5,1.300)+L('M28.500 34.500h7',m),
-    P(27.5,2.100)+P(36.5,2.100)+L('M25.500 23.600q2-1.200 4-.2M34.500 23.400q2-1 4 .2',e,1.200)+`<ellipse cx="32" cy="35" rx="2" ry="2.600" fill="#5a1418"/>`,
-    E+`<path d="M30.600 34.400h4.600v2.400a2.300 2.300 0 0 1-4.600 0z" fill="#ff6f7d"/>`+L('M27.500 33.400q4.500 2.600 9 0',m),
-    E+L('M24.800 24.400l4.400 1.800M39.200 24.400l-4.400 1.800',e,1.700)+L('M28.500 35.400q3.500-2.600 7 0',m),
-    H(27.5)+H(36.5)+S0][k];
+const lookDef=i=>[[13,0,0,0,0,0,0,0,0],[14,0,0,0,0,0,0,0,0],[15,0,0,0,0,0,0,0,0],[16,0,0,0,0,0,0,0,0],[17,0,0,0,0,0,0,0,0],[18,0,0,0,0,0,0,0,0],[5,0,0,0,3,1,3,0,2],[9,0,0,0,6,0,0,0,4],[1,0,0,0,8,6,0,3,5],[6,0,0,0,4,4,0,1,6]][i%10];
+function gesicht(k,e,m,lid){ // grosse Comic-Augen, Mund etwas tiefer
+  const K='#1c1018',X1=26.200,X2=37.800,Y=26.500,pc=e==='#fff'?K:e,
+    L=(d,c=K,w=1.900)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+    A=(x,dx=.7,dy=.5,p=2.900,r=5.700)=>`<circle cx="${x}" cy="${Y}" r="${r}" fill="#fff" stroke="${K}" stroke-width="1.500"/><circle cx="${x+dx}" cy="${Y+dy}" r="${p}" fill="${pc}"/><circle cx="${x+dx-p*.35}" cy="${Y+dy-p*.4}" r="${p*.36}" fill="#fff"/>`,
+    H=(x,w=0)=>`<path transform="rotate(${w} ${x} ${Y})" d="M${x-5.700} ${Y-.300}a5.700 5.700 0 0 1 11.400 0z" fill="${lid}" stroke="${K}" stroke-width="1.500" stroke-linejoin="round"/>`,
+    Z=x=>`<path d="M${x} 32l-5-5.200c-1.700-2.200.2-5 2.500-4.700 1.300.2 2.200 1.200 2.500 2.200.3-1 1.200-2 2.500-2.200 2.300-.3 4.200 2.500 2.500 4.700z" fill="#ff2f55" stroke="${K}" stroke-width="1.300" stroke-linejoin="round"/>`,
+    M='#5a0f1e',s0=L('M26 34.600q6 5.400 12 0',m);
+  return [A(X1)+A(X2)+s0,
+    A(X1)+A(X2)+`<path d="M24.500 33.800h15c-.4 4.600-3.500 6.700-7.500 6.700s-7.100-2.100-7.500-6.700z" fill="${M}" stroke="${K}" stroke-width="1.500" stroke-linejoin="round"/><path d="M25.500 34.400h13l-.5 1.900h-12z" fill="#fff"/><path d="M29 39.300q3-1.700 6 0-3 1-6 0z" fill="#ff6f7d"/>`,
+    A(X1,1.200,.3)+L('M33.300 27.500q4.500-3.600 9 0',K,2.200)+L('M26 34.800q6.500 4.600 11.500-1.600',m),
+    A(X1,0,1.200,2.500)+A(X2,0,1.200,2.500)+H(X1)+H(X2)+L('M27 36.200h10',m),
+    A(X1,0,0,1.700,6.300)+A(X2,0,0,1.700,6.300)+`<ellipse cx="32" cy="37.300" rx="2.900" ry="3.500" fill="${M}" stroke="${K}" stroke-width="1.400"/>`,
+    A(X1,-.8,-.6)+A(X2,.8,.8)+`<path d="M29.500 36h6.500v3.400a3.250 3.250 0 0 1-6.500 0z" fill="#ff6f7d" stroke="${K}" stroke-width="1.300"/><path d="M32.700 36.500v3" stroke="#c9414f" stroke-width="1"/>`+L('M25 34.500q7 3.200 14 0',m),
+    A(X1,1.300,1.300,2.500)+A(X2,-1.300,1.300,2.500)+H(X1,20)+H(X2,-20)+L('M27 37.600q5-3.800 10 0',m),
+    Z(X1)+Z(X2)+s0][k];
 }
 function hutSVG(k,sh){
   const g='#f2c230',gd='#b67a12';
@@ -287,7 +311,8 @@ function hutSVG(k,sh){
     `<ellipse cx="32" cy="5" rx="12" ry="3.600" fill="none" stroke="#fff3b0" stroke-width="4.600" opacity=".55"/><ellipse cx="32" cy="5" rx="12" ry="3.600" fill="none" stroke="#ffcf33" stroke-width="2.400"/>`,
     `<path d="M20 25C17 17 21 11 28 10M44 25c3-8-1-14-8-15" stroke="${gd}" stroke-width="1.400" fill="none"/><g fill="${g}" stroke="${gd}" stroke-width=".5">${[[18.300,24,-15],[17.800,19.500,8],[19.400,15.200,32],[22.600,11.800,52],[26.800,9.600,70]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="2" ry="3.700" transform="rotate(${r} ${x} ${y})"/><ellipse cx="${64-x}" cy="${y}" rx="2" ry="3.700" transform="rotate(${-r} ${64-x} ${y})"/>`).join('')}</g>`][k];
 }
-function extraSVG(k,hc){
+function extraSVG(k,hc){const v=extraRoh(k,hc);return [1,6,7,8,9,10].includes(k)?`<g transform="translate(-10.200 -9.500) scale(1.320)">${v}</g>`:v}
+function extraRoh(k,hc){
   const b='#17171b';
   return ['',
     `<g fill="rgba(255,255,255,.25)" stroke="${b}" stroke-width="1.400"><circle cx="27" cy="28" r="4.200"/><circle cx="37" cy="28" r="4.200"/></g><path d="M31.200 27.500q.8-.8 1.600 0M22.800 27l-2.600-.8M41.200 27l2.600-.8" stroke="${b}" stroke-width="1.400" fill="none"/>`,
@@ -306,7 +331,7 @@ function extraSVG(k,hc){
 function figur(l){
   if(l[0]>=GANG){const [f0,vb,z]=GB[l[0]-GANG],[vx,vy,vw]=vb.split(' ');return `<svg viewBox="${vb}" aria-hidden="true"><rect x="${vx}" y="${vy}" width="${vw}" height="${vw}" fill="${l[8]?BG[l[8]]:f0}"/>${z()}</svg>`}
   const [F,s,h,c,o,f,hu,x,b]=l,sk=F===12?'#f4c94f':SK[s],hc=F===12?'#c98a14':HC[c],sh=F===12?'#e3ac2b':AV[o],ink='#1c1c1e',hut=hu>0&&hu!==5&&hu<14;
-  let back='',hair='',head='',ei=ink,mi=ink,body=`<path d="M8 64c0-13 10-21 24-21s24 8 24 21z" fill="${sh}"/><path d="M8 64c0-13 10-21 24-21" stroke="rgba(255,255,255,.25)" stroke-width="2" fill="none"/>`;
+  let glanz='',back='',hair='',head='',ei=ink,mi=ink,body=`<path d="M8 64c0-13 10-21 24-21s24 8 24 21z" fill="${sh}"/>`;
   if(F===0||F===12){
     body+=`<rect x="28" y="34" width="8" height="10" rx="3" fill="${sk}"/>`;head=`<ellipse cx="32" cy="27" rx="12" ry="13" fill="${sk}"/>`;
     if(h===1)back=`<path d="M18 28c0-12 6-19 14-19s14 7 14 19v18h-6V30H24v16h-6z" fill="${hc}"/>`;
@@ -320,7 +345,7 @@ function figur(l){
       `<path d="M28.500 21C27.500 13 28 6 32 2.500 36 6 36.500 13 35.500 21q-3.500-2-7 0z" fill="${hc}"/>`,
       `<path d="M19.500 25l-2.500-7 4.500 1-1.500-7 5.500 3 .5-7 5 4.500L36 5.500l2 6.500 5.500-3-.5 7 4.500-1.500-2.500 10.500c-3-4-7.500-6-13-6s-9.500 2-12.500 6z" fill="${hc}"/>`,
       `<path d="M19.500 26C19 15 24 9.500 32 9.500S45 15 44.500 26l-2-3.500h-21z" fill="${hc}"/>`][h];
-    if(F===12)hair+=`<path d="M46 9l.9 2.600 2.600.9-2.600.9L46 16l-.9-2.600-2.600-.9 2.600-.9zM16 33l.6 1.700 1.700.6-1.700.6L16 37.600l-.6-1.700-1.700-.6 1.700-.6z" fill="#fffbe0"/>`;
+    if(F===12)glanz=`<path d="M46 9l.9 2.600 2.600.9-2.600.9L46 16l-.9-2.600-2.600-.9 2.600-.9zM16 33l.6 1.700 1.700.6-1.700.6L16 37.600l-.6-1.700-1.700-.6 1.700-.6z" fill="#fffbe0"/>`;
     if(F===12)ei=mi='#6b4306';
   }else{
     const E=(d,q)=>`<path d="${d}" fill="${q}"/>`,schn=(q,n,w=6)=>`<ellipse cx="32" cy="34" rx="${w}" ry="4.600" fill="${q}"/><path d="M30 30.400h4q-.3 2.200-2 2.300-1.700-.1-2-2.300z" fill="${n}"/>`,hals=q=>`<rect x="27.500" y="35" width="9" height="10" rx="3" fill="${q}"/>`;
@@ -344,8 +369,10 @@ function figur(l){
   }
   const bart=x===5?`<path d="M19.900 25.500C19 37 24 43.500 32 43.500S45 37 44.100 25.500c-1 4.500-2.600 6-5 5.700-2.200-.3-4.400-.7-7.100-.7s-4.900.4-7.100.7c-2.400.3-4-1.200-5-5.700z" fill="${F?'#5a3825':hc}"/><ellipse cx="32" cy="34.500" rx="5" ry="2.300" fill="${F===0||F===12?sk:'#fff1dd'}"/>`:'';
   const hoch=[2,3,4,6,7,8,9,10,11,12,13].includes(hu)||F===6||F===11?'translate(4.500 9.500) scale(.86)':hu>13?'translate(2.600 5) scale(.92)':'';
-  const kh=x===11,ganz=back+body+head+hair+bart+gesicht(f,ei,mi)+(kh?'':extraSVG(x,F&&F!==12?'#3a2416':hc))+(kh&&hut?extraSVG(x):'')+hutSVG(hu,sh)+(kh&&!hut?extraSVG(x):'');
-  return `<svg viewBox="0 0 64 64" aria-hidden="true">${b?`<rect width="64" height="64" fill="${BG[b]}"/>`:''}${hoch?`<g transform="${hoch}">${ganz}</g>`:ganz}</svg>`;
+  const RD=(t,w=1.600)=>`<g stroke="#1c1018" stroke-width="${w}" stroke-linejoin="round">${t}</g>`,R1=t=>t.replace('/>',' stroke="#1c1018" stroke-width="2"/>'),lid=F===0||F===12?sk:['','#f2a347','#9c683f','#ec6c28','#5cc24a','#1f1f24','#efe7e0','#f58a2a','#dfe4f5','#7c8796','#7bdc68','#e6d9f5'][F];
+  const kh=x===11,ganz=(back?RD(back):'')+R1(body)+R1(head)+(hair?RD(hair,1.400):'')+bart+gesicht(f,ei,mi,lid)+(kh?'':extraSVG(x,F&&F!==12?'#3a2416':hc))+(kh&&hut?extraSVG(x):'')+(hu?(hu===1||hu===5?`<g transform="translate(0 -4)">${RD(hutSVG(hu,sh),1.300)}</g>`:RD(hutSVG(hu,sh),1.300)):'')+(kh&&!hut?extraSVG(x):'');
+  const in2=`<g class="um">${ganz}</g>${ganz}${glanz}`;
+  return `<svg viewBox="7 1 50 50" aria-hidden="true">${b?`<rect width="64" height="64" fill="${BG[b]}"/>`:''}${hoch?`<g transform="${hoch}">${in2}</g>`:in2}</svg>`;
 }
 
 /* ---------- Profil: Name, Figur, Punkte ----------
@@ -356,7 +383,7 @@ let PMEM=null;
 function prof(){
   const o=box.get(PF)||PMEM||{},z=k=>Math.max(0,Math.floor(num(o[k])));
   let l=lookOk(o.l);const r=n=>Math.floor(Math.random()*n),neu=!l;
-  if(neu)l=[0,r(5),[0,1,2,3,7][r(5)],r(6),r(10),0,0,0,0];
+  if(neu)l=[r(3),r(5),r(8),r(7),r(10),[0,1,2,5][r(4)],[0,0,1,2,3][r(5)],[0,0,1,2,3][r(5)],r(7)];
   const p={l:lookS(l),pts:z('pts'),wins:z('wins'),games:z('games'),own:Array.isArray(o.own)?o.own.filter(x=>typeof x==='string').slice(0,200):[],done:Array.isArray(o.done)?o.done.slice(-30):[],last:o.last&&typeof o.last==='object'?o.last:null};
   if(neu)profSave(p);return p;
 }
