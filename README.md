@@ -1,4 +1,8 @@
-# Schätz-Poker
+# Spieleabend
+
+Sammlung von Partyspielen fürs Handy. `index.html` ist die Startseite, `schaetzpoker.html` das erste Spiel.
+
+## Schätz-Poker
 
 Partyspiel aus Schätzfragen und Poker, direkt im Browser. Es geht nur um Spiel-Coins, nicht um echtes Geld.
 
@@ -14,3 +18,4 @@ Partyspiel aus Schätzfragen und Poker, direkt im Browser. Es geht nur um Spiel-
 
 - Firebase JavaScript SDK (Google, Apache-2.0)
 - qrcode-generator (Kazuhiko Arase, MIT)
+- Schrift Titan One (Rodrigo Fuenzalida, SIL Open Font License)
