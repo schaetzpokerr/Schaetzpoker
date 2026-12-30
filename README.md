@@ -19,3 +19,9 @@ Partyspiel aus Schätzfragen und Poker, direkt im Browser. Es geht nur um Spiel-
 - Firebase JavaScript SDK (Google, Apache-2.0)
 - qrcode-generator (Kazuhiko Arase, MIT)
 - Schrift Titan One (Rodrigo Fuenzalida, SIL Open Font License)
+
+## Klänge der Musik
+
+- Salamander Grand Piano, Alexander Holm (CC BY 3.0), bearbeitet
+- jRhodes3d, Jeffrey Learman (CC BY 4.0), https://github.com/sfzinstruments/jlearman.jRhodes3d
+- VSCO 2 Community Edition, Meatbass (Karoryfer), Virtuosity Drums (CC0)
